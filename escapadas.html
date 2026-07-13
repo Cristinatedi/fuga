@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escapadas — FUGA</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{height:60vh;min-height:440px;position:relative;display:flex;align-items:flex-end;padding-top:72px;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.page-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(6,5,3,.9) 0%,rgba(8,6,2,.6) 40%,rgba(10,8,4,.2) 70%,transparent 100%),linear-gradient(to top,rgba(6,5,3,.95) 0%,transparent 50%)}
+.page-hero-inner{position:relative;z-index:2;padding-bottom:52px}
+.page-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,88px);letter-spacing:.03em;line-height:.96}
+.page-hero h1 .gold{color:var(--gold)}
+.page-hero p{color:rgba(255,255,255,.65);font-size:17px;margin-top:14px;max-width:480px}
+
+/* Experience cards */
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.exp-card{
+  position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;
+  cursor:pointer;transition:transform .3s;
+}
+.exp-card:hover{transform:scale(1.01)}
+.exp-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.exp-card:hover img{transform:scale(1.06)}
+.exp-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,5,3,.88) 0%,rgba(6,5,3,.2) 55%,transparent 100%);
+}
+.exp-card-content{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.exp-tag{display:inline-block;background:var(--gold);color:#0a0800;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:4px 11px;border-radius:20px;margin-bottom:10px}
+.exp-card h3{font-size:24px;font-weight:700;line-height:1.1}
+.exp-card p{color:rgba(255,255,255,.65);font-size:14px;margin-top:6px}
+.exp-card .exp-price{margin-top:12px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:.04em}
+
+/* Planner widget */
+.planner{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:40px;max-width:860px;margin:0 auto}
+.planner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,44px);letter-spacing:.03em;margin-bottom:8px}
+.planner h2 .gold{color:var(--gold)}
+.planner > p{color:var(--muted);font-size:16px;margin-bottom:30px}
+.planner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.planner-result{background:var(--gold-glow);border:1px solid var(--line2);border-radius:12px;padding:22px 24px;display:none;margin-top:20px}
+.planner-result h4{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--gold);margin-bottom:8px}
+.planner-result p{color:rgba(255,255,255,.72);font-size:15px;line-height:1.55}
+.planner-result ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.planner-result li{display:flex;gap:10px;color:rgba(255,255,255,.72);font-size:14.5px;align-items:flex-start}
+.planner-result li svg{width:15px;height:15px;color:var(--gold);flex:none;margin-top:2px}
+
+/* Inspiration section */
+.inspo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.inspo{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:26px 22px;transition:.25s}
+.inspo:hover{border-color:rgba(245,179,10,.35);transform:translateY(-3px)}
+.inspo .flag{font-size:32px;margin-bottom:12px}
+.inspo h4{font-size:18px;font-weight:700;margin-bottom:6px}
+.inspo p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:14px}
+.inspo-meta{display:flex;gap:12px;flex-wrap:wrap}
+.inspo-meta span{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:20px;padding:3px 10px}
+
+@media(max-width:900px){.exp-grid,.inspo-grid,.planner-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.exp-grid,.inspo-grid,.planner-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header solid" id="hdr">
+  <div class="nav wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 80 80" fill="none">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs>
+        <polygon points="0,22 44,28 28,34 0,30" fill="url(#gg)"/>
+        <polygon points="6,36 38,41 24,46 6,44" fill="url(#gg)"/>
+        <polygon points="10,49 30,52 20,57 10,55" fill="url(#gg)"/>
+        <polygon points="36,8 80,8 72,24 36,24" fill="white"/>
+        <polygon points="34,30 74,30 66,44 34,44" fill="white"/>
+        <polygon points="36,8 50,8 50,78 38,66" fill="white"/>
+        <polygon points="40,46 68,46 46,80" fill="url(#gg)"/>
+      </svg>
+      <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+    </a>
+    <nav class="nav-links" id="nav">
+      <a href="index.html">Home</a>
+      <a href="vehiculos.html">Vehículos</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="escapadas.html" class="active">Escapadas</a>
+      <a href="nosotros.html">Quiénes somos</a>
+      <a href="vehiculos.html" class="btn btn-gold nav-cta">Reservar</a>
+    </nav>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="assets/escapada.jpg" alt=""></div>
+  <div class="page-hero-inner wrap">
+    <span class="eyebrow">Escapadas</span>
+    <h1 style="margin-top:14px">Desaparece <span class="gold">un rato.</span><br>Sin excusas.</h1>
+    <p>La camper para este finde. La furgoneta para el surf trip. El grupo y los Pirineos. Tú decides cuándo y cuánto.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="section">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow">Tipos de escapada</span>
+      <h2 style="margin-top:14px">¿Cuál es tu <span class="gold">fuga?</span></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <img src="assets/camper.jpg" alt="Camper escapada">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <span class="exp-tag">Camper</span>
+          <h3>Fuga en camper</h3>
+          <p>Sierra, costa o campo. Sin hotel, sin reservas. Solo tú y la carretera.</p>
+          <div class="exp-price">desde 89€/día</div>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <img src="assets/van-grupo.jpg" alt="Viaje en grupo">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <span class="exp-tag">Grupo</span>
+          <h3>Road trip en grupo</h3>
+          <p>Los amigos, la furgoneta y el playlist. Sin límites de kilómetros el fin de semana.</p>
+          <div class="exp-price">desde 79€/día</div>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <img src="assets/escapada.jpg" alt="Escapada naturaleza">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <span class="exp-tag">Naturaleza</span>
+          <h3>Off-road y senderismo</h3>
+          <p>Vehículo con espacio para el equipo. Destino: donde no hay señal.</p>
+          <div class="exp-price">desde 59€/día</div>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <img src="assets/minivan.jpg" alt="Familia">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-content">
+          <span class="exp-tag">Familia</span>
+          <h3>Fuga familiar</h3>
+          <p>Espacio de sobra, maletero enorme y seguro todo riesgo. Que los niños recuerden.</p>
+          <div class="exp-price">desde 65€/día</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIP PLANNER -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="planner reveal">
+      <span class="eyebrow" style="margin-bottom:14px">Planificador</span>
+      <h2>Dime cuándo y te digo<br><span class="gold">qué necesitas.</span></h2>
+      <p>Rellena el planner y te recomendamos el vehículo perfecto para tu escapada.</p>
+      <div class="planner-grid">
+        <div class="form-group">
+          <label>¿Cuántos sois?</label>
+          <select id="pl-pers">
+            <option value="1">Solo/a</option>
+            <option value="2">2 personas</option>
+            <option value="4">3–4 personas</option>
+            <option value="7" selected>5–7 personas</option>
+            <option value="12">8–12 personas</option>
+            <option value="20">+12 personas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>¿Cuántos días?</label>
+          <select id="pl-days">
+            <option value="1">1 día</option>
+            <option value="3" selected>Fin de semana (3 d)</option>
+            <option value="7">1 semana</option>
+            <option value="14">2 semanas</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de escapada</label>
+          <select id="pl-type">
+            <option value="nature">Naturaleza / montaña</option>
+            <option value="coast">Costa / playa</option>
+            <option value="road">Road trip</option>
+            <option value="city">Escapada urbana</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="plan()">Calcular mi escapada →</button>
+      <div class="planner-result" id="plan-res">
+        <h4 id="plan-title">Camper XL — Tu escapada perfecta</h4>
+        <p id="plan-desc">Basado en tu selección, el vehículo ideal para tu escapada es...</p>
+        <ul id="plan-list"></ul>
+        <div style="margin-top:20px">
+          <a href="vehiculos.html" class="btn btn-gold">Ver disponibilidad →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRACIÓN -->
+<section class="section">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow">Inspiración</span>
+      <h2 style="margin-top:14px">Rutas que <span class="gold">merecen la pena.</span></h2>
+      <p>Destinos que hemos recorrido y que te recomendamos con los ojos cerrados.</p>
+    </div>
+    <div class="inspo-grid">
+      <div class="inspo reveal">
+        <div class="flag">🏔️</div>
+        <h4>Pirineo Aragonés</h4>
+        <p>Ordesa, Benasque y el Valle de Hecho. 5 días en camper para no olvidar.</p>
+        <div class="inspo-meta"><span>5 días</span><span>Camper XL</span><span>Naturaleza</span></div>
+      </div>
+      <div class="inspo reveal">
+        <div class="flag">🌊</div>
+        <h4>Costa Vasca</h4>
+        <p>San Juan de Luz, Mundaka y las mejores olas del norte. Sin hotel, sin hora de checkout.</p>
+        <div class="inspo-meta"><span>3 días</span><span>Camper Compact</span><span>Surf</span></div>
+      </div>
+      <div class="inspo reveal">
+        <div class="flag">🌅</div>
+        <h4>Extremadura desconocida</h4>
+        <p>Monfragüe, Cáceres y cielos sin luz artificial. El road trip que nadie hace pero todos deberían.</p>
+        <div class="inspo-meta"><span>4 días</span><span>Minibús 9 p.</span><span>Cultural</span></div>
+      </div>
+      <div class="inspo reveal">
+        <div class="flag">🏜️</div>
+        <h4>Desierto de Tabernas</h4>
+        <p>El único desierto europeo. Almería, Cabo de Gata y sol de justicia. Perfecto en febrero.</p>
+        <div class="inspo-meta"><span>Weekend</span><span>Furgoneta</span><span>Aventura</span></div>
+      </div>
+      <div class="inspo reveal">
+        <div class="flag">🌲</div>
+        <h4>Asturias interior</h4>
+        <p>El Parque de Redes, Muniellos y los lagos de Covadonga. Verde que duele.</p>
+        <div class="inspo-meta"><span>5 días</span><span>Camper XL</span><span>Senderismo</span></div>
+      </div>
+      <div class="inspo reveal">
+        <div class="flag">🎉</div>
+        <h4>Festival de amigos</h4>
+        <p>12 personas, una minivan y 3 días de música. Logística resuelta, solo queda bailar.</p>
+        <div class="inspo-meta"><span>3 días</span><span>Minibús 12 p.</span><span>Música</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-dark" style="padding-bottom:120px">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="cta-band-bg"><img src="assets/escapada.jpg" alt=""></div>
+      <div class="cta-band-inner">
+        <h2>El viernes empieza<br><span class="gold">tu fuga.</span></h2>
+        <p>Reserva en 3 minutos. Recoge el viernes. Vuelve el lunes siendo otra persona.</p>
+        <div class="cta-band-btns">
+          <a href="vehiculos.html" class="btn btn-gold">Reservar ahora</a>
+          <a href="nosotros.html" class="btn btn-ghost">Quiénes somos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="mark" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="gg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs><polygon points="0,22 44,28 28,34 0,30" fill="url(#gg3)"/><polygon points="6,36 38,41 24,46 6,44" fill="url(#gg3)"/><polygon points="10,49 30,52 20,57 10,55" fill="url(#gg3)"/><polygon points="36,8 80,8 72,24 36,24" fill="white"/><polygon points="34,30 74,30 66,44 34,44" fill="white"/><polygon points="36,8 50,8 50,78 38,66" fill="white"/><polygon points="40,46 68,46 46,80" fill="url(#gg3)"/></svg>
+          <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+        </a>
+        <p>Alquiler digital de vehículos para tus escapadas.</p>
+      </div>
+      <div class="footer-col"><h5>Escapadas</h5><a href="#">Campers</a><a href="#">Grupos</a><a href="#">Rutas</a></div>
+      <div class="footer-col"><h5>Más info</h5><a href="empresas.html">Empresas</a><a href="nosotros.html">Nosotros</a></div>
+      <div class="footer-col"><h5>Contacto</h5><a href="tel:+34900000000">+34 900 000 000</a><a href="mailto:hola@fuga.es">hola@fuga.es</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 FUGA Mobility SL</span></div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{nav.classList.toggle('open');const o=nav.classList.contains('open');burger.children[0].style.transform=o?'rotate(45deg) translate(5px,5px)':'';burger.children[1].style.opacity=o?'0':'1';burger.children[2].style.transform=o?'rotate(-45deg) translate(5px,-5px)':''});
+
+function plan(){
+  const pers=parseInt(document.getElementById('pl-pers').value);
+  const days=parseInt(document.getElementById('pl-days').value);
+  const type=document.getElementById('pl-type').value;
+  let veh,desc,items,price;
+  if(pers<=2&&type==='nature'){veh='Camper Compact';desc='Perfecto para dos. Duerme, cocina y despierta en el monte.';items=['Cama doble preparada','Cocina portátil incluida','Off-grid hasta 3 días'];price=89}
+  else if(pers<=4&&(type==='nature'||type==='road')){veh='Camper XL';desc='Cuatro a bordo con toda la comodidad. Off-grid total.';items=['Camas para 4','Ducha exterior','Nevera y cocina completa'];price=115}
+  else if(pers<=7){veh='Minivan 7 plazas';desc='Todos juntos y cómodos. Maletero para el equipo completo.';items=['7 plazas amplias','Maletero XL','Perfecto para familias'];price=65}
+  else if(pers<=12){veh='Minibús 9–12 plazas';desc='El grupo entero en un solo vehículo. Más cómodo y más económico.';items=['Hasta 12 plazas','Compartimentos de equipaje','Conductor único'];price=79}
+  else{veh='Flota empresa';desc='Para grupos grandes, ofrecemos combinar vehículos con tarifa especial.';items=['Varios vehículos coordinados','Descuento de flota','Gestión centralizada'];price=99}
+  const total=price*days;
+  document.getElementById('plan-title').textContent=veh+' — tu escapada ideal';
+  document.getElementById('plan-desc').textContent=desc+' Estimado para '+days+' día'+(days>1?'s':'')+': '+total+'€ (todo incluido).';
+  const ul=document.getElementById('plan-list');
+  ul.innerHTML=items.map(i=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>${i}</li>`).join('');
+  const res=document.getElementById('plan-res');
+  res.style.display='block';
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

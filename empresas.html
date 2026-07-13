@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresas — FUGA</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero{height:56vh;min-height:400px;position:relative;display:flex;align-items:flex-end;padding-top:72px;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.page-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,rgba(6,5,3,.95) 0%,rgba(8,6,2,.75) 40%,rgba(10,8,4,.35) 70%,transparent 100%),linear-gradient(to top,rgba(6,5,3,.95) 0%,transparent 50%)}
+.page-hero-inner{position:relative;z-index:2;padding-bottom:52px}
+.page-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,88px);letter-spacing:.03em;line-height:.96}
+.page-hero h1 .gold{color:var(--gold)}
+.page-hero p{color:rgba(255,255,255,.65);font-size:17px;margin-top:14px;max-width:500px}
+
+/* Plans */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:32px 28px;transition:.25s}
+.plan:hover{border-color:rgba(245,179,10,.4);transform:translateY(-4px)}
+.plan.highlight{border-color:var(--gold);background:linear-gradient(160deg,#1a1400,#141210)}
+.plan-icon{width:52px;height:52px;border-radius:12px;background:var(--gold-glow);border:1px solid var(--gold-dim);display:grid;place-items:center;color:var(--gold);margin-bottom:20px}
+.plan-icon svg{width:26px;height:26px}
+.plan h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.plan > p{color:var(--muted);font-size:15px;line-height:1.55;margin-bottom:20px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.plan li{display:flex;gap:10px;color:rgba(255,255,255,.72);font-size:15px}
+.plan li svg{width:16px;height:16px;color:var(--gold);flex:none;margin-top:2px}
+
+/* Form */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-form{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:36px}
+.contact-form h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.contact-form .sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+.contact-info h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:.03em;line-height:.96;margin-bottom:16px}
+.contact-info h3 .gold{color:var(--gold)}
+.contact-info p{color:var(--muted);font-size:17px;line-height:1.6;max-width:420px}
+.contact-detail{display:flex;gap:14px;align-items:center;margin-top:20px;padding:16px 20px;border:1px solid var(--line);border-radius:10px;transition:.2s}
+.contact-detail:hover{border-color:var(--gold-dim)}
+.cd-icon{width:40px;height:40px;border-radius:8px;background:var(--gold-glow);display:grid;place-items:center;color:var(--gold);flex:none}
+.cd-icon svg{width:20px;height:20px}
+.cd-text strong{display:block;font-size:15px;margin-bottom:2px}
+.cd-text span{color:var(--muted);font-size:14px}
+
+/* Stats bar */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:48px 0}
+.stat{padding:28px 24px;background:var(--panel2);text-align:center}
+.stat .big{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:.04em;color:var(--gold);line-height:1}
+.stat p{color:var(--muted);font-size:14px;margin-top:4px}
+
+@media(max-width:900px){.plan-grid,.contact-grid{grid-template-columns:1fr}.stats-bar{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.stats-bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header solid" id="hdr">
+  <div class="nav wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 80 80" fill="none">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs>
+        <polygon points="0,22 44,28 28,34 0,30" fill="url(#gg)"/>
+        <polygon points="6,36 38,41 24,46 6,44" fill="url(#gg)"/>
+        <polygon points="10,49 30,52 20,57 10,55" fill="url(#gg)"/>
+        <polygon points="36,8 80,8 72,24 36,24" fill="white"/>
+        <polygon points="34,30 74,30 66,44 34,44" fill="white"/>
+        <polygon points="36,8 50,8 50,78 38,66" fill="white"/>
+        <polygon points="40,46 68,46 46,80" fill="url(#gg)"/>
+      </svg>
+      <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+    </a>
+    <nav class="nav-links" id="nav">
+      <a href="index.html">Home</a>
+      <a href="vehiculos.html">Vehículos</a>
+      <a href="empresas.html" class="active">Empresas</a>
+      <a href="escapadas.html">Escapadas</a>
+      <a href="nosotros.html">Quiénes somos</a>
+      <a href="vehiculos.html" class="btn btn-gold nav-cta">Reservar</a>
+    </nav>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="assets/empresa.jpg" alt=""></div>
+  <div class="page-hero-inner wrap">
+    <span class="eyebrow">Para empresas</span>
+    <h1 style="margin-top:14px">Movilidad a medida<br>para tu <span class="gold">negocio.</span></h1>
+    <p>Flota flexible, sin permanencias y con un gestor dedicado. Solo te preocupas de conducir.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="s-head reveal" style="text-align:center;max-width:580px;margin:0 auto 52px">
+      <span class="eyebrow">Planes empresa</span>
+      <h2 style="margin-top:14px">Elige tu <span class="gold">plan.</span></h2>
+      <p>Desde una furgoneta puntual hasta una flota completa. Sin letra pequeña.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan reveal">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Autónomo</h3>
+        <p>La flexibilidad de alquilar cuando lo necesitas, con la tarifa especial de cliente recurrente.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Tarifas preferenciales</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Factura desglosada</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Sin permanencia</li>
+        </ul>
+        <button class="btn btn-ghost-gold" onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'})">Solicitar tarifas</button>
+      </div>
+      <div class="plan highlight reveal">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V7l9-4 9 4v14"/><rect x="9" y="11" width="6" height="10"/></svg></div>
+        <h3>PYME</h3>
+        <p>Flota de 2 a 15 vehículos con gestión centralizada, factura mensual y gestor de cuenta.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Flota de 2–15 vehículos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Factura mensual unificada</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Gestor de cuenta propio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Rotulación con tu marca</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Vehículo de sustitución</li>
+        </ul>
+        <button class="btn btn-gold" onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'})">Solicitar oferta →</button>
+      </div>
+      <div class="plan reveal">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Gran empresa</h3>
+        <p>Solución a medida para flotas de más de 15 vehículos con integración en tus sistemas.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Flota de +15 vehículos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>API y dashboard propio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>SLA garantizado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Equipo de soporte dedicado</li>
+        </ul>
+        <button class="btn btn-ghost-gold" onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'})">Hablar con ventas</button>
+      </div>
+    </div>
+
+    <div class="stats-bar reveal">
+      <div class="stat"><div class="big">+500</div><p>Empresas clientes activas</p></div>
+      <div class="stat"><div class="big">98%</div><p>Tasa de renovación anual</p></div>
+      <div class="stat"><div class="big">24h</div><p>Sustitución garantizada</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS EMPRESA -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <span class="eyebrow">Proceso</span>
+      <h2 style="margin-top:14px">De la oferta a la <span class="gold">carretera</span><br>en 48 horas.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-n">01</span>
+        <h3>Cuéntanos qué necesitas</h3>
+        <p>Rellena el formulario con tu tipo de negocio, número de vehículos y frecuencia de uso. Nada más.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-n">02</span>
+        <h3>Te preparamos una oferta</h3>
+        <p>En menos de 24 horas un gestor te contacta con un presupuesto a medida sin letra pequeña.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-n">03</span>
+        <h3>Arrancamos</h3>
+        <p>Alta digital, acceso al dashboard y los vehículos listos. Sin contratos eternos ni papeleos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="section" id="contact-form">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal-l">
+        <span class="eyebrow">Contacta</span>
+        <h3 style="margin-top:16px">Hablemos de<br>tu <span class="gold">flota.</span></h3>
+        <p>Cuéntanos tu caso y te preparamos una oferta en menos de 24 horas. Sin compromisos.</p>
+        <div class="contact-detail">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.47 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div class="cd-text"><strong>+34 900 000 000</strong><span>Lun–Vie 9:00–18:00</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <div class="cd-text"><strong>empresas@fuga.es</strong><span>Respondemos en &lt;4 horas</span></div>
+        </div>
+      </div>
+      <div class="contact-form reveal-r">
+        <h3>Solicitar oferta</h3>
+        <p class="sub">Rellena el formulario y te contactamos hoy.</p>
+        <div class="form-fields" style="display:flex;flex-direction:column;gap:16px">
+          <div class="form-grid">
+            <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+            <div class="form-group"><label>Apellidos</label><input type="text" placeholder="Apellidos"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>Email empresa</label><input type="email" placeholder="nombre@empresa.es"></div>
+            <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+34 6xx xxx xxx"></div>
+          </div>
+          <div class="form-group"><label>Nombre de la empresa</label><input type="text" placeholder="Empresa SL"></div>
+          <div class="form-group">
+            <label>Número de vehículos estimado</label>
+            <select>
+              <option>1–2 vehículos</option>
+              <option>3–5 vehículos</option>
+              <option>6–15 vehículos</option>
+              <option>+15 vehículos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cuéntanos tu necesidad</label>
+            <textarea placeholder="Tipo de uso, frecuencia, rutas habituales..."></textarea>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;padding:16px" onclick="alert('Formulario enviado. Te contactamos en menos de 24 h.')">Enviar solicitud →</button>
+          <p style="color:var(--muted2);font-size:12px;text-align:center">Sin compromisos. Respuesta garantizada en &lt;24 h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="mark" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="gg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs><polygon points="0,22 44,28 28,34 0,30" fill="url(#gg3)"/><polygon points="6,36 38,41 24,46 6,44" fill="url(#gg3)"/><polygon points="10,49 30,52 20,57 10,55" fill="url(#gg3)"/><polygon points="36,8 80,8 72,24 36,24" fill="white"/><polygon points="34,30 74,30 66,44 34,44" fill="white"/><polygon points="36,8 50,8 50,78 38,66" fill="white"/><polygon points="40,46 68,46 46,80" fill="url(#gg3)"/></svg>
+          <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+        </a>
+        <p>Movilidad 100% digital para particulares y empresas.</p>
+      </div>
+      <div class="footer-col"><h5>Vehículos</h5><a href="vehiculos.html">Ver flota</a><a href="vehiculos.html">Tarifas</a></div>
+      <div class="footer-col"><h5>Servicios</h5><a href="empresas.html">Empresas</a><a href="escapadas.html">Escapadas</a><a href="nosotros.html">Quiénes somos</a></div>
+      <div class="footer-col"><h5>Contacto</h5><a href="tel:+34900000000">+34 900 000 000</a><a href="mailto:empresas@fuga.es">empresas@fuga.es</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 FUGA Mobility SL</span><div class="socials"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a></div></div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{nav.classList.toggle('open');const o=nav.classList.contains('open');burger.children[0].style.transform=o?'rotate(45deg) translate(5px,5px)':'';burger.children[1].style.opacity=o?'0':'1';burger.children[2].style.transform=o?'rotate(-45deg) translate(5px,-5px)':''});
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

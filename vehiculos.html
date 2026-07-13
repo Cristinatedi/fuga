@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehículos & Tarifas — FUGA</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Page hero */
+.page-hero{
+  height:52vh;min-height:380px;position:relative;
+  display:flex;align-items:flex-end;padding-top:72px;overflow:hidden;
+}
+.page-hero-bg{position:absolute;inset:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.page-hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(108deg,rgba(6,5,3,.92) 0%,rgba(8,6,2,.68) 40%,rgba(10,8,4,.3) 70%,transparent 100%),
+  linear-gradient(to top,rgba(6,5,3,.95) 0%,transparent 45%);
+}
+.page-hero-inner{position:relative;z-index:2;padding-bottom:48px}
+.page-hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,7vw,88px);letter-spacing:.03em;line-height:.96;
+}
+.page-hero h1 .gold{color:var(--gold)}
+.page-hero p{color:rgba(255,255,255,.65);font-size:17px;margin-top:14px}
+
+/* Filtros */
+.filter-bar{
+  position:sticky;top:72px;z-index:100;
+  background:rgba(14,12,10,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.filter-inner{
+  display:flex;gap:8px;padding:14px 0;overflow-x:auto;
+  scrollbar-width:none;
+}
+.filter-inner::-webkit-scrollbar{display:none}
+.ftab{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:.15em;text-transform:uppercase;
+  border:1.5px solid var(--line);border-radius:30px;
+  padding:9px 18px;cursor:pointer;white-space:nowrap;
+  color:var(--muted);background:none;transition:.2s;
+}
+.ftab:hover{border-color:var(--gold-dim);color:var(--off-white)}
+.ftab.active{background:var(--gold);color:#0a0800;border-color:var(--gold)}
+
+/* Vehicle grid */
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* Booking form */
+.booking-form{
+  background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+  padding:32px;position:sticky;top:calc(72px + 58px + 20px);
+}
+.booking-form h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.booking-form .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.form-fields{display:flex;flex-direction:column;gap:16px}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Main layout */
+.vehicles-layout{
+  display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;
+}
+
+/* Tariff section */
+.tariff-note{
+  background:var(--gold-glow);border:1px solid var(--line2);border-radius:12px;
+  padding:20px 22px;display:flex;gap:16px;align-items:flex-start;margin-top:32px;
+}
+.tariff-note svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:2px}
+.tariff-note p{color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.5}
+
+/* Steps mini */
+.how-mini{
+  background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+  padding:28px;margin-top:20px;
+}
+.how-mini h4{font-size:16px;font-weight:700;margin-bottom:18px;color:var(--gold)}
+.how-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.how-step:last-child{margin-bottom:0}
+.how-n{
+  font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);
+  line-height:1;flex:none;width:22px;text-align:center;
+}
+.how-step p{color:var(--muted);font-size:14px;line-height:1.5}
+.how-step strong{display:block;color:var(--white);font-size:14px;margin-bottom:2px}
+
+@media(max-width:1080px){
+  .vehicles-layout{grid-template-columns:1fr}
+  .booking-form{position:static}
+  .v-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .v-grid{grid-template-columns:1fr}
+  .input-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header solid" id="hdr">
+  <div class="nav wrap">
+    <a href="index.html" class="logo">
+      <svg class="mark" viewBox="0 0 80 80" fill="none">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs>
+        <polygon points="0,22 44,28 28,34 0,30" fill="url(#gg)"/>
+        <polygon points="6,36 38,41 24,46 6,44" fill="url(#gg)"/>
+        <polygon points="10,49 30,52 20,57 10,55" fill="url(#gg)"/>
+        <polygon points="36,8 80,8 72,24 36,24" fill="white"/>
+        <polygon points="34,30 74,30 66,44 34,44" fill="white"/>
+        <polygon points="36,8 50,8 50,78 38,66" fill="white"/>
+        <polygon points="40,46 68,46 46,80" fill="url(#gg)"/>
+      </svg>
+      <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+    </a>
+    <nav class="nav-links" id="nav">
+      <a href="index.html">Home</a>
+      <a href="vehiculos.html" class="active">Vehículos</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="escapadas.html">Escapadas</a>
+      <a href="nosotros.html">Quiénes somos</a>
+      <a href="vehiculos.html" class="btn btn-gold nav-cta">Reservar</a>
+    </nav>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <img src="assets/hero.jpg" alt="">
+  </div>
+  <div class="page-hero-inner wrap">
+    <span class="eyebrow">La flota</span>
+    <h1 style="margin-top:14px">Vehículos &amp; <span class="gold">Tarifas.</span></h1>
+    <p>Encuentra el vehículo que necesitas. Sin sorpresas en el precio.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="wrap">
+    <div class="filter-inner">
+      <button class="ftab active" data-cat="all">Todos</button>
+      <button class="ftab" data-cat="carga">Carga</button>
+      <button class="ftab" data-cat="grupo">Grupo</button>
+      <button class="ftab" data-cat="camper">Campers</button>
+      <button class="ftab" data-cat="minivan">Minivans</button>
+    </div>
+  </div>
+</div>
+
+<!-- VEHICLES + BOOKING -->
+<section class="section">
+  <div class="wrap">
+    <div class="vehicles-layout">
+
+      <!-- Vehicle grid -->
+      <div>
+        <div class="v-grid" id="vgrid">
+
+          <article class="v-card reveal" data-cat="carga">
+            <div class="v-thumb"><span class="v-badge">Carga</span><img src="assets/van-carga.jpg" alt="Furgoneta L3H2"></div>
+            <div class="v-body">
+              <h3>Furgoneta L3H2</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="1"/><path d="M17 9h3l1 3v3h-4"/></svg>13 m³</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>2 plazas</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>Diésel</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">59€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Furgoneta L3H2','59')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="carga">
+            <div class="v-thumb"><span class="v-badge">Carga</span><img src="assets/van-carga.jpg" alt="Furgoneta L2H2"></div>
+            <div class="v-body">
+              <h3>Furgoneta L2H2</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="1"/><path d="M17 9h3l1 3v3h-4"/></svg>8 m³</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>2 plazas</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>Gasolina</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">49€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Furgoneta L2H2','49')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="grupo">
+            <div class="v-thumb"><span class="v-badge">Grupo</span><img src="assets/van-grupo.jpg" alt="Minibús 9 plazas"></div>
+            <div class="v-body">
+              <h3>Minibús 9 plazas</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>9 plazas</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="12" rx="1"/></svg>Maletero XL</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>Auto</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">79€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Minibús 9 plazas','79')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="grupo">
+            <div class="v-thumb"><span class="v-badge">Grupo</span><img src="assets/van-grupo.jpg" alt="Minibús 12 plazas"></div>
+            <div class="v-body">
+              <h3>Minibús 12 plazas</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>12 plazas</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>Diésel</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">99€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Minibús 12 plazas','99')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="camper">
+            <div class="v-thumb"><span class="v-badge">Camper</span><img src="assets/camper.jpg" alt="Camper Compact"></div>
+            <div class="v-body">
+              <h3>Camper Compact</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Duerme 2</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V8l8-5 8 5v12"/></svg>Cocina</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Off-grid</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">89€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Camper Compact','89')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="camper">
+            <div class="v-thumb"><span class="v-badge">Camper</span><img src="assets/camper.jpg" alt="Camper XL"></div>
+            <div class="v-body">
+              <h3>Camper XL</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Duerme 4</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V8l8-5 8 5v12"/></svg>Cocina</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ducha</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">115€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Camper XL','115')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="v-card reveal" data-cat="minivan">
+            <div class="v-thumb"><span class="v-badge">Minivan</span><img src="assets/minivan.jpg" alt="Minivan 7 plazas"></div>
+            <div class="v-body">
+              <h3>Minivan 7 plazas</h3>
+              <div class="v-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>7 plazas</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>Auto</span>
+              </div>
+              <div class="v-foot">
+                <div class="v-price"><span class="n">65€</span><span class="u">/día</span></div>
+                <button class="btn btn-gold" onclick="selectVehicle('Minivan 7 plazas','65')">Reservar</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Tarifas section -->
+        <div style="margin-top:72px">
+          <span class="eyebrow">Tarifas</span>
+          <h2 class="display" style="font-size:clamp(36px,5vw,60px);margin-top:14px;margin-bottom:8px">Precios claros. <span style="color:var(--gold)">Sin letra pequeña.</span></h2>
+          <p style="color:var(--muted);font-size:17px;max-width:520px;margin-bottom:40px">Lo que ves es lo que pagas. El seguro ya va incluido en los planes de fin de semana y empresa.</p>
+          <div class="tariff-grid">
+            <div class="t-card reveal">
+              <div class="t-name">Día suelto</div>
+              <div class="t-price">desde 49€<span>/día</span></div>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>200 km incluidos por día</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Seguro básico incluido</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Cancelación 24 h antes</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Recogida en estación</li>
+              </ul>
+              <button class="btn btn-ghost-gold">Elegir plan</button>
+            </div>
+            <div class="t-card feat reveal">
+              <div class="t-name">Fin de semana</div>
+              <div class="t-price">desde 149€<span>/3 días</span></div>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Kilómetros ilimitados</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Todo riesgo incluido</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Entrega a domicilio</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Asistencia 24/7</li>
+              </ul>
+              <button class="btn btn-gold">Reservar finde</button>
+            </div>
+            <div class="t-card reveal">
+              <div class="t-name">Empresa</div>
+              <div class="t-price">A medida</div>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Flota de 1 a 50 vehículos</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Factura mensual unificada</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Gestor dedicado</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>Sustitución garantizada</li>
+              </ul>
+              <a href="empresas.html" class="btn btn-ghost-gold">Pedir oferta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking sidebar -->
+      <div>
+        <div class="booking-form reveal">
+          <h3>Reserva rápida</h3>
+          <p class="sub">Elige fechas y confirma. Sin registro previo.</p>
+          <div class="form-fields">
+            <div class="form-group">
+              <label>Vehículo</label>
+              <select id="sel-vehiculo">
+                <option value="">— Elige vehículo —</option>
+                <option value="Furgoneta L3H2">Furgoneta L3H2 — 59€/día</option>
+                <option value="Furgoneta L2H2">Furgoneta L2H2 — 49€/día</option>
+                <option value="Minibús 9 plazas">Minibús 9 plazas — 79€/día</option>
+                <option value="Minibús 12 plazas">Minibús 12 plazas — 99€/día</option>
+                <option value="Camper Compact">Camper Compact — 89€/día</option>
+                <option value="Camper XL">Camper XL — 115€/día</option>
+                <option value="Minivan 7 plazas">Minivan 7 plazas — 65€/día</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Punto de recogida</label>
+              <select>
+                <option>Madrid Centro</option>
+                <option>Barcelona Sants</option>
+                <option>Sevilla</option>
+                <option>Valencia</option>
+                <option>Málaga</option>
+                <option>Bilbao</option>
+              </select>
+            </div>
+            <div class="input-row">
+              <div class="form-group">
+                <label>Fecha inicio</label>
+                <input type="date" id="fec-in">
+              </div>
+              <div class="form-group">
+                <label>Fecha fin</label>
+                <input type="date" id="fec-out">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Conductores</label>
+              <select>
+                <option>1 conductor</option>
+                <option>2 conductores (+12€)</option>
+              </select>
+            </div>
+            <div id="price-preview" style="display:none;background:var(--gold-glow);border:1px solid var(--line2);border-radius:8px;padding:14px 16px">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Precio estimado</div>
+              <div id="price-val" style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--gold);letter-spacing:.04em">—</div>
+              <div style="color:var(--muted);font-size:13px;margin-top:2px">Seguro y km incluidos</div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;padding:16px" onclick="reserve()">
+              Confirmar reserva →
+            </button>
+          </div>
+        </div>
+
+        <div class="how-mini">
+          <h4>Cómo funciona</h4>
+          <div class="how-step">
+            <div class="how-n">1</div>
+            <div><strong>Elige y reserva</strong><p>Online en menos de 3 minutos.</p></div>
+          </div>
+          <div class="how-step">
+            <div class="how-n">2</div>
+            <div><strong>Recoge con tu móvil</strong><p>Apertura digital, sin esperar.</p></div>
+          </div>
+          <div class="how-step">
+            <div class="how-n">3</div>
+            <div><strong>Devuelve y listo</strong><p>En cualquier punto de la red.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="mark" viewBox="0 0 80 80" fill="none">
+            <defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd44d"/><stop offset="100%" stop-color="#e09600"/></linearGradient></defs>
+            <polygon points="0,22 44,28 28,34 0,30" fill="url(#gg2)"/>
+            <polygon points="6,36 38,41 24,46 6,44" fill="url(#gg2)"/>
+            <polygon points="10,49 30,52 20,57 10,55" fill="url(#gg2)"/>
+            <polygon points="36,8 80,8 72,24 36,24" fill="white"/>
+            <polygon points="34,30 74,30 66,44 34,44" fill="white"/>
+            <polygon points="36,8 50,8 50,78 38,66" fill="white"/>
+            <polygon points="40,46 68,46 46,80" fill="url(#gg2)"/>
+          </svg>
+          <div class="wordmark"><span class="name">FUGA</span><span class="tag">Desaparece un rato</span></div>
+        </a>
+        <p>Alquiler digital de vehículos. Disponible 24/7.</p>
+      </div>
+      <div class="footer-col"><h5>Vehículos</h5><a href="#">Furgonetas</a><a href="#">Grupos</a><a href="#">Campers</a></div>
+      <div class="footer-col"><h5>Servicios</h5><a href="empresas.html">Empresas</a><a href="escapadas.html">Escapadas</a><a href="nosotros.html">Quiénes somos</a></div>
+      <div class="footer-col"><h5>Contacto</h5><a href="tel:+34900000000">+34 900 000 000</a><a href="mailto:hola@fuga.es">hola@fuga.es</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FUGA Mobility SL</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7 8 8 10h-6l-5-6-5 6H2l7.5-9L2 3h6l4.5 5.5L17.5 3Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{nav.classList.toggle('open');const o=nav.classList.contains('open');burger.children[0].style.transform=o?'rotate(45deg) translate(5px,5px)':'';burger.children[1].style.opacity=o?'0':'1';burger.children[2].style.transform=o?'rotate(-45deg) translate(5px,-5px)':''});
+
+// Filters
+document.querySelectorAll('.ftab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const cat=t.dataset.cat;
+    document.querySelectorAll('#vgrid .v-card').forEach(c=>{
+      const show=cat==='all'||c.dataset.cat===cat;
+      c.style.display=show?'flex':'none';
+    });
+  });
+});
+
+// Vehicle selector from card
+function selectVehicle(name,price){
+  document.getElementById('sel-vehiculo').value=name;
+  document.getElementById('booking-form')?.scrollIntoView({behavior:'smooth'});
+  calcPrice();
+}
+
+// Price calculator
+function calcPrice(){
+  const sel=document.getElementById('sel-vehiculo');
+  const fin=document.getElementById('fec-in');
+  const fout=document.getElementById('fec-out');
+  if(!sel.value||!fin.value||!fout.value)return;
+  const opt=sel.options[sel.selectedIndex].text;
+  const m=opt.match(/(\d+)€/);
+  if(!m)return;
+  const price=parseInt(m[1]);
+  const d1=new Date(fin.value),d2=new Date(fout.value);
+  const days=Math.max(1,Math.round((d2-d1)/86400000));
+  const total=price*days;
+  document.getElementById('price-preview').style.display='block';
+  document.getElementById('price-val').textContent=total+'€ / '+days+' día'+(days>1?'s':'');
+}
+['sel-vehiculo','fec-in','fec-out'].forEach(id=>document.getElementById(id)?.addEventListener('change',calcPrice));
+
+function reserve(){
+  const v=document.getElementById('sel-vehiculo').value;
+  if(!v){alert('Elige un vehículo para continuar.');return;}
+  alert('Reserva iniciada para: '+v+'\n\nEn producción, aquí abriría el flujo de pago.');
+}
+
+// Reveal
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Set default date
+const today=new Date();
+const fmt=d=>d.toISOString().split('T')[0];
+document.getElementById('fec-in').value=fmt(today);
+const nxt=new Date(today); nxt.setDate(nxt.getDate()+3);
+document.getElementById('fec-out').value=fmt(nxt);
+</script>
+</body>
+</html>
